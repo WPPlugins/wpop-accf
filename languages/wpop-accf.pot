@@ -1,0 +1,115 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Active Campaign & Contact Form 7\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2018-09-02 11:52+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: \n"
+"Language: \n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Loco https://localise.biz/"
+
+#: includes/accf7-settings.php:12 includes/accf7-settings.php:117
+msgid "Active Campaign"
+msgstr ""
+
+#. Name of the plugin
+msgid "Active Campaign & Contact Form 7"
+msgstr ""
+
+#: includes/accf7-settings.php:120
+msgid "Active Campaign API KEY"
+msgstr ""
+
+#: includes/accf7-settings.php:121
+msgid "Active Campaign Email List ID"
+msgstr ""
+
+#: includes/accf7-settings.php:39
+msgid "Active Campaign Setttings"
+msgstr ""
+
+#: includes/accf7-settings.php:119
+msgid "Active Campaign URL"
+msgstr ""
+
+#: accf7.php:49
+msgid ""
+"Contact form 7 Email Subscriptions requires Contatc form 7 to be installed "
+"and active."
+msgstr ""
+
+#. Description of the plugin
+msgid "Create Active Campaign contacts with Contact Form 7"
+msgstr ""
+
+#: includes/accf7-settings.php:49
+msgid "Email Field*"
+msgstr ""
+
+#: includes/accf7-settings.php:41
+msgid "Enable Active Campaign for this form."
+msgstr ""
+
+#: includes/accf7-settings.php:62
+msgid "First Name Field"
+msgstr ""
+
+#: includes/accf7-settings.php:60
+msgid ""
+"Following fields are optional select if available in form, otherwise leave "
+"unselected. Only email field is required."
+msgstr ""
+
+#. Author URI of the plugin
+msgid "https://wpoperation.com"
+msgstr ""
+
+#: includes/accf7-settings.php:113
+msgid "It seems your form does not contain tags, please add tags before!"
+msgstr ""
+
+#: includes/accf7-settings.php:74
+msgid "Last Name Field"
+msgstr ""
+
+#: includes/accf7-settings.php:98
+msgid "Organization Field"
+msgstr ""
+
+#: includes/accf7-settings.php:86
+msgid "Phone Number Field"
+msgstr ""
+
+#: includes/accf7-settings.php:51
+msgid "Select field name for email"
+msgstr ""
+
+#: includes/accf7-settings.php:64
+msgid "Select field name for first name"
+msgstr ""
+
+#: includes/accf7-settings.php:76
+msgid "Select field name for last name"
+msgstr ""
+
+#: includes/accf7-settings.php:100
+msgid "Select field name for organization"
+msgstr ""
+
+#: includes/accf7-settings.php:88
+msgid "Select field name for Phone"
+msgstr ""
+
+#: includes/accf7-settings.php:45
+msgid "Select form fields"
+msgstr ""
+
+#. Author of the plugin
+msgid "wpoperation"
+msgstr ""

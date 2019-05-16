@@ -1,0 +1,55 @@
+<?php
+/**
+ * Plugin Name: Active Campaign & Contact Form 7 
+ * Description: Create Active Campaign contacts with Contact Form 7 
+ * Author: WPOperation
+ * Plugin URI: https://wordpress.org/plugins/wpop-accf
+ * Author URI: https://wpoperation.com
+ * Version: 1.0.0
+ * Tested up to: 4.9.8
+ * Text Domain: wpop-accf
+ * Domain Path: /languages/
+ **/
+// Exit if accessed directly
+if (!defined('ABSPATH'))
+    exit;
+if (!class_exists('ACCF7_Integration')) {
+    class ACCF7_Integration
+    {
+        public function __construct(){
+        
+            /**
+             * check for contact form 7
+             */
+            add_action('init', array($this,'accf7_plugin_dependencies'));
+            add_action('init', array(&$this,'init'));
+        }
+        public function init(){
+            load_plugin_textdomain('wpop-accf', false, dirname(plugin_basename(__FILE__)) . '/languages/');
+        }
+        public function accf7_plugin_dependencies() {
+            if (!class_exists('WPCF7')) {
+                add_action('admin_notices',  array($this, 'cf7s_admin_notices'));
+            } else {
+                define("ACCF7_PATH", plugin_dir_path(__FILE__));
+                define("ACCF7_URL", plugin_dir_url(__FILE__));
+
+                /**
+                 * include settings
+                 */
+                require_once( ACCF7_PATH . 'includes/accf7-settings.php' );
+
+                /**
+                 * contact form 7 Subscribe class
+                 */
+                require_once( ACCF7_PATH . 'includes/accf7-subscribe.php' );                
+            }
+        }
+        public function cf7s_admin_notices() {
+            $class = 'notice notice-error';
+            $message = __('Contact form 7 Email Subscriptions requires Contatc form 7 to be installed and active.', 'wpop-accf');
+            printf('<div class="%1$s"><p>%2$s</p></div>', $class, $message);
+        }
+    }
+    new ACCF7_Integration();
+}
