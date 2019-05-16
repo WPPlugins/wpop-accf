@@ -74,7 +74,7 @@ if(!class_exists('ACCF7_Active_Campaign_Subscribe')){
                     		'body' => $body,
                     	);
                     	
-                    	$api_url = $url . "/admin/api.php?api_action=contact_add&api_output=json&api_key=".$api_key;
+                    	$api_url = $url . "/admin/api.php?api_action=contact_sync&api_output=json&api_key=".$api_key;
                     	$response = wp_remote_request( $api_url, $args);
                     
                     	if( is_wp_error( $response ) ) {
