@@ -32,8 +32,12 @@ if(!class_exists('ACCF7_Active_Campaign_Settings')){
 		}
 		public function accf7_tab_callback(){
 			global $post;
-	        $cf7=WPCF7_ContactForm::get_instance($_GET['post']);
-	        $tags=$cf7->collect_mail_tags();
+	        $cf7 = WPCF7_ContactForm::get_instance($_GET['post']);
+	        $tags = '';
+	        if(!empty($cf7)){
+	        	$tags = $cf7->collect_mail_tags();	
+	        }
+	        
 	        $post_id = isset($_GET['post']) ? $_GET['post'] : '';
 
 	        $enable=get_post_meta($post_id,'accf7_enable',true);
@@ -49,6 +53,9 @@ if(!class_exists('ACCF7_Active_Campaign_Settings')){
 		    		</li>
 		    		<li class="tab" data-id="form-fields">
 		    		    <?php echo esc_html__('Form Fields','wpop-accf'); ?>
+		    		</li>
+		    		<li class="tab" data-id="form-pro" style="background:#f31b43; color:#fff;" >
+		    		    <?php echo esc_html__('Pro Version','wpop-accf'); ?>
 		    		</li>
 		    	</ul>
 		    </div>
@@ -75,7 +82,10 @@ if(!class_exists('ACCF7_Active_Campaign_Settings')){
 			    <div class="contacts-meta-section-wrapper">
 					<span class="add-button table-contacts"><a href="javascript:void(0)" class="docopy-table-list button"><?php esc_html_e('Add List','wpop-accf'); ?></a></span>
 			    </div>
-			    <em class="pro"><?php echo __("Available in Premium Version.","wpop-accf"); ?></em>
+			    <em class="pro"><?php echo __("Available in Premium Version.","wpop-accf"); ?>
+			    	<a href="https://wpoperation.com/plugins/active-campaign-contact-form-7-pro" target="_blank"><?php esc_html_e('Get Pro Version','wpop-accf'); ?></a>
+			    </em>
+
 			    </p>
             </div><!--general Settings -->
 	        <div class="accf7-main-settings tab-pane form-fields clearfix" style="display:none">
@@ -167,14 +177,18 @@ if(!class_exists('ACCF7_Active_Campaign_Settings')){
 		            <div class="form-fields">
 			            <label for="accf7_tags" class="fleft"><?php echo __("Tags : ","wpop-accf"); ?></label></th>
                         <input type="text" name="accf7_fields[accf7_tags]" value="" placeholder="tag1,tag2,your-name"/>
-                        <em class="pro"><?php echo __("Available in Premium Version.","wpop-accf"); ?></em>
+                        <em class="pro"><?php echo __("Available in Premium Version.","wpop-accf"); ?>
+                        	<a href="https://wpoperation.com/plugins/active-campaign-contact-form-7-pro" target="_blank"><?php esc_html_e('Get Pro Version','wpop-accf'); ?></a>
+                        </em>
 		            </div>
 		            <p><hr></p>
                     <label><?php echo __("Add Extra Fields.","wpop-accf"); ?></label>
                     <div class="form-fields">
 				    <div class="contacts-meta-section-wrapper">
 				    	<span class="add-button table-contacts"><a href="javascript:void(0)" class="docopy-table-contact button"><?php esc_html_e('Add Field','wpop-accf'); ?></a></span>
-				    	<em class="pro"><?php echo __("Available in Premium Version.","wpop-accf"); ?></em>
+				    	<em class="pro"><?php echo __("Available in Premium Version.","wpop-accf"); ?>
+				    		<a href="https://wpoperation.com/plugins/active-campaign-contact-form-7-pro" target="_blank"><?php esc_html_e('Get Pro Version','wpop-accf'); ?></a>
+				    	</em>
 				    </div>
 				    </div>
 		           <?php
@@ -185,6 +199,33 @@ if(!class_exists('ACCF7_Active_Campaign_Settings')){
 		        ?>
 		        <hr>
             </div><!--Form Fields -->
+            <div class="accf7-main-settings tab-pane form-pro clearfix" style="display:none">
+            	<div class="pro-features">
+            		<h2><?php esc_html_e('Pro Features','wpop-accf'); ?></h2>
+            		<hr>
+            		<ul>
+            			<li><?php esc_html_e('Adds contacts in “Active Campaign” through “Contact Form 7”.','wpop-accf');?></li>
+            			
+						<li><?php esc_html_e('Adds Contacts to unlimited List ID\'s.','wpop-accf'); ?></li>
+						<li><?php esc_html_e('Option to select “Contact Form 7” fields for “Active Campaign” list.','wpop-accf'); ?></li>
+						<li><?php esc_html_e('Option to add Unlimited Fields.','wpop-accf'); ?></li>
+						<li><?php esc_html_e('Option to add Tags','wpop-accf'); ?></li>
+						<li><?php esc_html_e('Life Time Free Updates & Support.'); ?></li>
+						
+						
+
+            		</ul>
+            		<a href="https://wpoperation.com/plugins/active-campaign-contact-form-7-pro" class="button-secondary" target="_blank">
+            			<?php esc_html_e('Get Pro Version','wpop-accf'); ?>
+            		</a>
+            	</div>
+            	<hr>
+            	<h2><?php esc_html_e('Please Spread Your Love With 5 Star Rating.','wpop-accf'); ?></h2>
+            	<span><?php esc_html_e('If you are loving our plugin please give us nice rating.','wpop-accf'); ?></span>
+            	<a href="https://wordpress.org/support/plugin/wpop-accf/reviews/#new-post" class="button-primary" target="_blank">
+            			<?php esc_html_e('Rate Now','wpop-accf'); ?>
+            		</a>
+            </div><!-- Premium Version -->
 	        <hr>
 	        </div>
 	        </div>
