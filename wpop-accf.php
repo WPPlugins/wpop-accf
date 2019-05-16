@@ -1,11 +1,11 @@
 <?php
 /**
  * Plugin Name: Active Campaign & Contact Form 7 
- * Description: Create Active Campaign contacts with Contact Form 7 
+ * Description: Add Contact Form 7 Data to Active Campiagn Contact lists.
  * Author: WPOperation
  * Plugin URI: https://wordpress.org/plugins/wpop-accf
  * Author URI: https://wpoperation.com
- * Version: 1.0.0
+ * Version: 1.0.1
  * Tested up to: 4.9.8
  * Text Domain: wpop-accf
  * Domain Path: /languages/
@@ -22,18 +22,18 @@ if (!class_exists('ACCF7_Integration')) {
              * check for contact form 7
              */
             add_action('init', array($this,'accf7_plugin_dependencies'));
+            add_action( 'admin_enqueue_scripts',array($this,'accf7_register_backend_assets') );
             add_action('init', array(&$this,'init'));
         }
         public function init(){
             load_plugin_textdomain('wpop-accf', false, dirname(plugin_basename(__FILE__)) . '/languages/');
         }
         public function accf7_plugin_dependencies() {
+            define("ACCF7_PATH", plugin_dir_path(__FILE__));
+            define("ACCF7_URL", plugin_dir_url(__FILE__));
             if (!class_exists('WPCF7')) {
                 add_action('admin_notices',  array($this, 'cf7s_admin_notices'));
             } else {
-                define("ACCF7_PATH", plugin_dir_path(__FILE__));
-                define("ACCF7_URL", plugin_dir_url(__FILE__));
-
                 /**
                  * include settings
                  */
@@ -45,9 +45,15 @@ if (!class_exists('ACCF7_Integration')) {
                 require_once( ACCF7_PATH . 'includes/accf7-subscribe.php' );                
             }
         }
+        //Registering of backend js and css
+        public function accf7_register_backend_assets() {
+            wp_enqueue_script( 'accf7-admin-js', ACCF7_URL.'assets/admin.js', array( 'jquery' ), '1.0', true );
+            wp_enqueue_style( 'accf7-admin-css', ACCF7_URL.'assets/admin.css');   
+        }
+
         public function cf7s_admin_notices() {
             $class = 'notice notice-error';
-            $message = __('Contact form 7 Email Subscriptions requires Contatc form 7 to be installed and active.', 'wpop-accf');
+            $message = __('Active Campaign & Contact Form 7  requires Contact form 7 to be installed and active.', 'wpop-accf');
             printf('<div class="%1$s"><p>%2$s</p></div>', $class, $message);
         }
     }

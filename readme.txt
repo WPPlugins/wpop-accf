@@ -5,11 +5,11 @@ Tags: active campaign, conatct form 7 active campaign, cf7 active campaign, subs
 Requires at least: 4.5.0
 Tested up to: 4.9.8
 Requires PHP: 5.2
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Easily add contact to your subscription list via CF7.
+Add Contact Form 7 Data to Active Campiagn Contact lists.
 
 == Description ==
 
@@ -48,5 +48,9 @@ https://help.activecampaign.com/hc/en-us/articles/207317590-Getting-started-with
 
 
 == Changelog ==
+= 1.0.1 = 
+*Minor Fixes
+
 = 1.0.0 =
 *Initial release
+

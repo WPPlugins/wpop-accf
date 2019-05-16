@@ -10,9 +10,10 @@ if(!class_exists('ACCF7_Active_Campaign_Subscribe')){
 			
 			$submission = WPCF7_Submission::get_instance();
 		   $posted_data = $submission->get_posted_data();
+
 			$form_id=isset($posted_data['_wpcf7']) ? $posted_data['_wpcf7'] : '';
 			if(get_post_meta($form_id,'accf7_enable',true)=='yes'){
-				//fwrite($fp, ' first in ');
+
 				$fields=get_post_meta($form_id,'accf7_fields',true);
 				$emailkey=isset($fields['accf7_email']) ? $fields['accf7_email'] : '';
 				$fnamekey=isset($fields['accf7_first_name']) ? $fields['accf7_first_name'] : '';
@@ -40,11 +41,12 @@ if(!class_exists('ACCF7_Active_Campaign_Subscribe')){
 				if(!empty($orgkey))
 				$organization=isset($posted_data[$orgkey]) ? $posted_data[$orgkey] : '';
 
+
 				//Active Campaign starts
 				if(!empty($email)){
 					$ac=get_post_meta($form_id,'accf7_credentials',true);
 					if(isset($ac['url']) && !empty($ac['url']) && isset($ac['api_key']) && !empty($ac['api_key']) && 
-						isset($ac['list_id']) && !empty($ac['list_id'])){
+						isset($ac['list_id'])){
 						$url = $ac['url'];
 						$api_key = $ac['api_key'];
 						$list_id = $ac['list_id'];
@@ -59,10 +61,11 @@ if(!class_exists('ACCF7_Active_Campaign_Subscribe')){
 							'last_name'                => $lname,
 							'phone'                    => $phone,
 							'orgname'                  => $organization,
-							'p['.$list_id.']'                   => $list_id, // example list ID (REPLACE '123' WITH ACTUAL LIST ID, IE: p[5] = 5)
-							'status['.$list_id.']'              => 1, // 1: active, 2: unsubscribed (REPLACE '123' WITH ACTUAL LIST ID, IE: status[5] = 1)
-							'instantresponders['.$list_id.']' => 0, // set to 0 to if you don't want to sent instant autoresponders
+							'p['.$list_id.']'          => $list_id, 
+							'status['.$list_id.']'     => 1,
+							'instantresponders['.$list_id.']' => 0,
 						);
+ 
 						$args = array(
                     		'method' => 'POST',
                     		'timeout'     => 15,
