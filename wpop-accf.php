@@ -2,11 +2,11 @@
 /**
  * Plugin Name: Active Campaign & Contact Form 7 
  * Description: Add Contact Form 7 Data to Active Campiagn Contact lists.
- * Author: WPOperation
+ * Author: WPoperation
  * Plugin URI: https://wordpress.org/plugins/wpop-accf
  * Author URI: https://wpoperation.com
- * Version: 1.0.5
- * Tested up to: 5.2
+ * Version: 1.0.6
+ * Tested up to: 5.2.4
  * Text Domain: wpop-accf
  * Domain Path: /languages/
  **/
@@ -24,6 +24,7 @@ if (!class_exists('ACCF7_Integration')) {
             add_action('init', array($this,'accf7_plugin_dependencies'));
             add_action( 'admin_enqueue_scripts',array($this,'accf7_register_backend_assets') );
             add_action('init', array(&$this,'init'));
+            add_filter( 'plugin_action_links_' . plugin_basename(__FILE__), array($this,'accf7_pro_plugin_action_links') );
         }
         public function init(){
             load_plugin_textdomain('wpop-accf', false, dirname(plugin_basename(__FILE__)) . '/languages/');
@@ -55,6 +56,12 @@ if (!class_exists('ACCF7_Integration')) {
             $class = 'notice notice-error';
             $message = __('Active Campaign & Contact Form 7  requires Contact form 7 to be installed and active.', 'wpop-accf');
             printf('<div class="%1$s"><p>%2$s</p></div>', $class, $message);
+        }
+
+        function accf7_pro_plugin_action_links( $links ) {
+         
+            $links[] = '<a href="https://wpoperation.com/plugins/active-campaign-contact-form-7-pro/" target="_blank" style="color:#05c305; font-weight:bold;">'.esc_html__('Go Pro','wpop-accf').'</a>';
+            return $links;
         }
     }
     new ACCF7_Integration();

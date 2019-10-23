@@ -3,9 +3,9 @@
 Contributors: WPOperations
 Tags: active campaign, conatct form 7 active campaign, cf7 active campaign, subscription list, wpoperation, cf7 integration, mailing list, cf7 mailing list
 Requires at least: 4.5.0
-Tested up to: 5.2
-Requires PHP: 5.2
-Stable tag: 1.0.5
+Tested up to: 5.2.4
+Requires PHP: 5.6
+Stable tag: 1.0.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,10 +15,6 @@ Add Contact Form 7 Data to Active Campiagn Contact lists.
 
 Contact Form 7 is the most popular WordPress contact form builder and Active Campaign & Contact Form 7 developed as addon of Contact Form 7, helps to extend your subscription lists and collect unlimited leads .You can easily add your contacts in Active campaign when your  contact form is submitted.
 
-
-Documentation: <a href="https://wpoperation.com/wp-documentation/active-campaign-contact-form-7/">View Online</a>
-
-If you are looking to integrate Active Campaign with WPforms then here is plugin link: <a href="https://wordpress.org/plugins/active-campaign-wpforms/">Active Campaign & WPForms</a>
 
 
 === Features === 
@@ -53,6 +49,9 @@ https://help.activecampaign.com/hc/en-us/articles/207317590-Getting-started-with
 
 == Changelog ==
 
+= 1.0.6 =
+* Compatibility check with WordPress v5.2.4
+* Added tutorial links to get API and List ID
 
 = 1.0.5 =
 * Added support for wordpress 5.2 
