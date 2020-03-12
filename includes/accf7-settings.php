@@ -9,7 +9,7 @@ if(!class_exists('ACCF7_Active_Campaign_Settings')){
 		}
 		public function accf7_tab($panels){
 			$panels['activecampaign-panel'] = array( 
-	            'title' => __( 'Active Campaign', 'wpop-accf' ),
+	            'title' => __( 'ActiveCampaign', 'wpop-accf' ),
 	            'callback' => array($this, 'accf7_tab_callback')
 	        );
 	        return $panels;
@@ -23,8 +23,12 @@ if(!class_exists('ACCF7_Active_Campaign_Settings')){
 			}else{
 				update_post_meta($post_id,'accf7_enable','no');
 			}
-			
-			// Active Compaign
+
+			//GDPR compliance
+			if(isset($_POST['accf7_gdpr'])){
+				update_post_meta($post_id,'accf7_gdpr',trim(sanitize_text_field($_POST['accf7_gdpr'])));
+			}
+			// ActiveCampaign
 			$ac['url']=isset($_POST['accf7_url']) ? trim(sanitize_text_field($_POST['accf7_url'])) : '';
 			$ac['api_key']=isset($_POST['accf7_api_key']) ? trim(sanitize_text_field($_POST['accf7_api_key'])) : '';
 			$ac['list_id']=isset($_POST['accf7_list_id']) ? trim(absint($_POST['accf7_list_id'])) : '';
@@ -40,12 +44,13 @@ if(!class_exists('ACCF7_Active_Campaign_Settings')){
 	        
 	        $post_id = isset($_GET['post']) ? $_GET['post'] : '';
 
-	        $enable=get_post_meta($post_id,'accf7_enable',true);
+	        $enable = get_post_meta($post_id,'accf7_enable',true);
+
 	        ?>
 	        <div id="accf7-settings">
-	        <h2><?php echo esc_html__("Active Campaign Setttings","wpop-accf"); ?></h2>
+	        <h2><?php echo esc_html__("ActiveCampaign Setttings","wpop-accf"); ?></h2>
 
-	        <h3><label for="accf7_enable"><input type="checkbox" name="accf7_enable" id="cf7_email_subscription" value="yes" <?php echo (($enable=='yes')?'checked':''); ?> ><?php echo esc_html__("Enable Active Campaign for this form.","wpop-accf"); ?></label></h3><hr>
+	        <h3><label for="accf7_enable"><input type="checkbox" name="accf7_enable" id="cf7_email_subscription" value="yes" <?php echo (($enable=='yes')?'checked':''); ?> ><?php echo esc_html__("Enable ActiveCampaign for this form.","wpop-accf"); ?></label></h3><hr>
 		    <div class="accf7-settings-tab clearfix">
 		    	<ul class="tab-wrap clearfix">
 		    		<li class="tab active" data-id="general">
@@ -62,23 +67,23 @@ if(!class_exists('ACCF7_Active_Campaign_Settings')){
 	        <div id="accf7_enable">
 
             <div class="accf7-main-settings tab-pane general general-settings-section">
-		        <h1><?php echo __("Active Campaign Settings","wpop-accf"); ?></h1>
+		        <h1><?php echo __("ActiveCampaign Settings","wpop-accf"); ?></h1>
 		        <?php
 		        $ac=get_post_meta($post_id,'accf7_credentials',true);
 		        ?>
 		        <p>
-		        	<label for="accf7_url"><?php echo __("Active Campaign URL","wpop-accf"); ?></label>
+		        	<label for="accf7_url"><?php echo __("ActiveCampaign URL","wpop-accf"); ?></label>
 		        	<input type="text" name="accf7_url" class="widefat" id="accf7_url" value="<?php echo (isset($ac['url']) ?  esc_url($ac['url']) : '' ); ?>">
 		        	<em><?php echo sprintf(esc_html__( 'You can get url like %s.', 'wpop-accf' ),'<a href="https://help.activecampaign.com/hc/en-us/articles/207317590-Getting-started-with-the-API" target="_blank">this</a>');?></em>
 		        </p>
 		        <p>
-		        	<label for="accf7_api_key"><?php echo __("Active Campaign API KEY","wpop-accf"); ?></label>
+		        	<label for="accf7_api_key"><?php echo __("ActiveCampaign API KEY","wpop-accf"); ?></label>
 		        	<input type="text" name="accf7_api_key" class="widefat" id="accf7_api_key" value="<?php echo (isset($ac['api_key']) ?  esc_attr($ac['api_key']) : '' ); ?>">
 		        	<em><?php echo sprintf(esc_html__( 'You can get API key like %s.', 'wpop-accf' ),'<a href="https://help.activecampaign.com/hc/en-us/articles/207317590-Getting-started-with-the-API" target="_blank">this</a>');?></em>
 		        </p>
 
 	            <p>
-	            	<label for="accf7_list_id"><?php echo __("Active Campaign Email List ID","wpop-accf"); ?></label>
+	            	<label for="accf7_list_id"><?php echo __("ActiveCampaign Email List ID","wpop-accf"); ?></label>
             		<input type="text" name="accf7_list_id" class="widefat" id="accf7_list_id" value="<?php echo (isset($ac['list_id']) ?  esc_attr($ac['list_id']) : '' ); ?>">
             		<em><?php echo sprintf(esc_html__( 'You Must Add List Id to add contacts in your Active Campiagn Lists. You can get List ID like %s.', 'wpop-accf' ),'<a href="http://support.exitbee.com/email-marketing-crm-integrations/how-to-find-your-activecampaign-list-id" target="_blank">this</a>');?></em>
 	            </p>
@@ -180,12 +185,22 @@ if(!class_exists('ACCF7_Active_Campaign_Settings')){
 		            <p><hr></p>
 		            <div class="form-fields">
 			            <label for="accf7_tags" class="fleft"><?php echo __("Tags : ","wpop-accf"); ?></label>
-                        <input type="text" name="accf7_fields[accf7_tags]" value="" placeholder="tag1,tag2,your-name"/>
+                        <input type="text" name="" value="" placeholder="tag1,tag2,your-name" readonly="true" />
                         <em class="pro"><?php echo __("Available in Premium Version.","wpop-accf"); ?>
                         	<a href="https://wpoperation.com/plugins/active-campaign-contact-form-7-pro" target="_blank"><?php esc_html_e('Get Pro Version','wpop-accf'); ?></a>
                         </em>
 		            </div>
 		            <p><hr></p>
+		            <div class="form-fields">
+						<label for="accf7_gdpr" class="fleft"><?php echo __("Acceptance Field for GDPR compliance : ","wpop-accf"); ?></label>
+			            <select name="" id="accf7_gdpr" class="fleft">
+				            <option value=""><?php echo __("Choose Field","wpop-accf"); ?></option>
+			            </select>
+					</div>
+					<em class="pro"><?php echo __("Available in Premium Version.","wpop-accf"); ?>
+			    		<a href="https://wpoperation.com/plugins/active-campaign-contact-form-7-pro" target="_blank"><?php esc_html_e('Get Pro Version','wpop-accf'); ?></a>
+			    	</em>
+					<p><hr></p>
                     <label><?php echo __("Add Extra Fields.","wpop-accf"); ?></label>
                     <div class="form-fields">
 				    <div class="contacts-meta-section-wrapper">
@@ -208,12 +223,13 @@ if(!class_exists('ACCF7_Active_Campaign_Settings')){
             		<h2><?php esc_html_e('Pro Features','wpop-accf'); ?></h2>
             		<hr>
             		<ul>
-            			<li><?php esc_html_e('Adds contacts in “Active Campaign” through “Contact Form 7”.','wpop-accf');?></li>
-            			
+            			<li><?php esc_html_e('Adds “Contact Form 7” data to “ActiveCampaign”.','wpop-accf');?></li>
 						<li><?php esc_html_e('Adds Contacts to unlimited List ID\'s.','wpop-accf'); ?></li>
-						<li><?php esc_html_e('Option to select “Contact Form 7” fields for “Active Campaign” list.','wpop-accf'); ?></li>
+						<li><?php esc_html_e('Option to select “Contact Form 7” fields for “ActiveCampaign” list.','wpop-accf'); ?></li>
 						<li><?php esc_html_e('Option to add Unlimited Fields.','wpop-accf'); ?></li>
 						<li><?php esc_html_e('Option to add Tags','wpop-accf'); ?></li>
+						<li><?php esc_html_e('Supports Contact Form 7 Special Mail Tags','wpop-accf'); ?></li>
+						<li><?php esc_html_e('GDPR acceptance field','wpop-accf'); ?></li>
 						<li><?php esc_html_e('Life Time Free Updates & Support.'); ?></li>
 						
 						

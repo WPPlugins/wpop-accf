@@ -9,10 +9,11 @@ if(!class_exists('ACCF7_Active_Campaign_Subscribe')){
 		public function wpaccf7_subscribe($contact_form ){
 			
 			$submission = WPCF7_Submission::get_instance();
-		   $posted_data = $submission->get_posted_data();
+		    $posted_data = $submission->get_posted_data();
+			$form_id = isset($posted_data['_wpcf7']) ? $posted_data['_wpcf7'] : '';
+		    $enable_accf7 = get_post_meta($form_id,'accf7_enable',true);
 
-			$form_id=isset($posted_data['_wpcf7']) ? $posted_data['_wpcf7'] : '';
-			if(get_post_meta($form_id,'accf7_enable',true)=='yes'){
+			if($enable_accf7 == 'yes' ){
 
 				$fields=get_post_meta($form_id,'accf7_fields',true);
 				$emailkey=isset($fields['accf7_email']) ? $fields['accf7_email'] : '';
