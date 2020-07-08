@@ -10,7 +10,8 @@ if(!class_exists('ACCF7_Active_Campaign_Subscribe')){
 			
 			$submission = WPCF7_Submission::get_instance();
 		    $posted_data = $submission->get_posted_data();
-			$form_id = isset($posted_data['_wpcf7']) ? $posted_data['_wpcf7'] : '';
+		    $wpcf7 = WPCF7_ContactForm::get_current();
+			$form_id = $wpcf7->id;
 		    $enable_accf7 = get_post_meta($form_id,'accf7_enable',true);
 
 			if($enable_accf7 == 'yes' ){
@@ -66,7 +67,6 @@ if(!class_exists('ACCF7_Active_Campaign_Subscribe')){
 							'status['.$list_id.']'     => 1,
 							'instantresponders['.$list_id.']' => 0,
 						);
- 
 						$args = array(
                     		'method' => 'POST',
                     		'timeout'     => 15,
