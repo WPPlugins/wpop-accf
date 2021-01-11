@@ -27,7 +27,7 @@ if(!class_exists('ACCF7_Active_Campaign_Subscribe')){
 				if(!empty($emailkey))
 				$email=isset($posted_data[$emailkey]) ? $posted_data[$emailkey] : '';
 
-				$fname='GUEST';
+				$fname='';
 				if(!empty($fnamekey))
 				$fname=isset($posted_data[$fnamekey]) ? $posted_data[$fnamekey] : '';
 
@@ -59,14 +59,23 @@ if(!class_exists('ACCF7_Active_Campaign_Subscribe')){
 						);
 						$body = array(
 							'email'                    => $email,
-							'first_name'               => $fname,
-							'last_name'                => $lname,
-							'phone'                    => $phone,
-							'orgname'                  => $organization,
 							'p['.$list_id.']'          => $list_id, 
 							'status['.$list_id.']'     => 1,
 							'instantresponders['.$list_id.']' => 0,
 						);
+						if(!empty($fname)){
+							$body['first_name'] = $fname;
+						}
+						if(!empty($lname)){
+							$body['last_name'] = $lname;
+						}
+						if(!empty($phone)){
+							$body['phone'] = $phone;
+						}
+						if(!empty($organization)){
+							$body['orgname'] = $organization;
+						}
+						
 						$args = array(
                     		'method' => 'POST',
                     		'timeout'     => 15,
