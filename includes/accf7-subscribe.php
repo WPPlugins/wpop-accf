@@ -14,7 +14,7 @@ if(!class_exists('ACCF7_Active_Campaign_Subscribe')){
 			$form_id = $wpcf7->id;
 		    $enable_accf7 = get_post_meta($form_id,'accf7_enable',true);
 
-			if($enable_accf7 == 'yes' ){
+			if($enable_accf7 == 'yes' && apply_filters( 'accf7_send_data', 'true' ) == 'true' ){
 
 				$fields=get_post_meta($form_id,'accf7_fields',true);
 				$emailkey=isset($fields['accf7_email']) ? $fields['accf7_email'] : '';
@@ -75,7 +75,7 @@ if(!class_exists('ACCF7_Active_Campaign_Subscribe')){
 						if(!empty($organization)){
 							$body['orgname'] = $organization;
 						}
-						
+
 						$args = array(
                     		'method' => 'POST',
                     		'timeout'     => 15,
