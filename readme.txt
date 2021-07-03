@@ -5,7 +5,7 @@ Tags: active campaign, contact form 7 to active campaign, cf7 active campaign, s
 Requires at least: 4.5.0
 Tested up to: 5.7.2
 Requires PHP: 5.6
-Stable tag: 1.1.4
+Stable tag: 1.1.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -45,6 +45,9 @@ https://help.activecampaign.com/hc/en-us/articles/207317590-Getting-started-with
 
 
 == Changelog ==
+= 1.1.5 =
+* Version update to fix previous version issue
+
 = 1.1.4 =
 * Added filter to pass data to ActiveCampaign
 
