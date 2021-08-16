@@ -192,6 +192,14 @@ if(!class_exists('ACCF7_Active_Campaign_Settings')){
 		            </div>
 		            <p><hr></p>
 		            <div class="form-fields">
+			            <label for="accf7_note" class="fleft"><?php echo __("Notes : ","wpop-accf"); ?></label>
+                        <input type="text" name="" value="" placeholder="notes..." readonly="true" />
+                        <em class="pro"><?php echo __("Available in Premium Version.","wpop-accf"); ?>
+                        	<a href="https://wpoperation.com/plugins/active-campaign-contact-form-7-pro" target="_blank"><?php esc_html_e('Get Pro Version','wpop-accf'); ?></a>
+                        </em>
+		            </div>
+		            <p><hr></p>
+		            <div class="form-fields">
 						<label for="accf7_gdpr" class="fleft"><?php echo __("Acceptance Field for GDPR compliance : ","wpop-accf"); ?></label>
 			            <select name="" id="accf7_gdpr" class="fleft">
 				            <option value=""><?php echo __("Choose Field","wpop-accf"); ?></option>

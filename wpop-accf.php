@@ -5,8 +5,8 @@
  * Author: WPoperation
  * Plugin URI: https://wordpress.org/plugins/wpop-accf
  * Author URI: https://wpoperation.com
- * Version: 1.1.5
- * Tested up to: 5.7.2
+ * Version: 1.1.6
+ * Tested up to: 5.8
  * Text Domain: wpop-accf
  * Domain Path: /languages/
  **/
