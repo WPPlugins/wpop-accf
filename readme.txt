@@ -2,10 +2,10 @@
 
 Contributors: wpoperations
 Tags: active campaign, contact form 7 to active campaign, cf7 active campaign, subscription list, wpoperation, cf7 integration, mailing list, cf7 mailing list,ActiveCampaign,Contact Form 7,contact form to activecampaign
-Requires at least: 4.5.0
-Tested up to: 6.4.1
-Requires PHP: 5.6
-Stable tag: 1.2.0
+Requires at least: 5.6
+Tested up to: 6.5.2
+Requires PHP: 7.4
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -45,6 +45,10 @@ https://help.activecampaign.com/hc/en-us/articles/207317590-Getting-started-with
 
 
 == Changelog ==
+
+= 1.2.1 =
+* Minor bugs fixed
+
 = 1.2.0 =
 * Compatibility check with WordPress 6.4.1
 
