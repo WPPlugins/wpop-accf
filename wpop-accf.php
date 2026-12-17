@@ -5,8 +5,9 @@
  * Author: WPoperation
  * Plugin URI: https://wordpress.org/plugins/wpop-accf
  * Author URI: https://wpoperation.com
- * Version: 1.2.5
- * Tested up to: 7.1
+ * Version: 1.2.6
+ * License: GPL v2 or later
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: wpop-accf
  * Domain Path: /languages/
  **/
@@ -55,7 +56,7 @@ if (!class_exists('ACCF7_Integration')) {
 
         public function cf7s_admin_notices() {
             $class = 'notice notice-error';
-            $message = __('Active Campaign & Contact Form 7  requires Contact form 7 to be installed and active.', 'wpop-accf');
+            $message = esc_html__('Active Campaign & Contact Form 7  requires Contact form 7 to be installed and active.', 'wpop-accf');
             printf('<div class="%1$s"><p>%2$s</p></div>', $class, $message);
         }
 
@@ -63,9 +64,9 @@ if (!class_exists('ACCF7_Integration')) {
             if ( ! current_user_can( 'manage_options' ) ) {
                 return;
             }
-            $message   = __( 'Upgrade to premium version of ActiveCampaign & Contact Form 7 to unlock powerful features. Get up to 30% off for limited time.', 'wpop-accf' );
+            $message   = esc_html__( 'Upgrade to premium version of ActiveCampaign & Contact Form 7 to unlock powerful features. Get up to 30% off for limited time.', 'wpop-accf' );
             $cta_url   = 'https://wpoperation.com/plugins/active-campaign-contact-form-7-pro/';
-            $cta_label = __( 'Upgrade Now', 'wpop-accf' );
+            $cta_label = esc_html__( 'View Details', 'wpop-accf' );
             ?>
             <div class="notice accf7-upgrade-notice is-dismissible">
                 <div class="accf7-upgrade-notice__icon" aria-hidden="true">
